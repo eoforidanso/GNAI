@@ -1,0 +1,12 @@
+{
+  "name": "gna-illinois",
+  "version": "1.0.0",
+  "description": "Ghana Nurses Association – Illinois Chapter website",
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const s=http.createServer((req,res)=>{const f=path.join('./dist',req.url==='/'?'index.html':req.url);if(fs.existsSync(f)){const ext=path.extname(f);const m={'html':'text/html','css':'text/css','js':'text/javascript','png':'image/png'};res.setHeader('Content-Type',m[ext.slice(1)]||'text/plain');res.end(fs.readFileSync(f))}else{res.writeHead(404);res.end('Not found')}});s.listen(3000,()=>console.log('Preview: http://localhost:3000'));\""
+  },
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0"
+  }
+}

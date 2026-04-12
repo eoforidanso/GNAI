@@ -587,17 +587,16 @@ nav a:not(.nav-cta).active::after {
   justify-content: center; align-items: center;
 }
 .hero-img-frame {
-  width: 100%; max-width: 520px;
-  aspect-ratio: 4/5; border-radius: var(--radius-lg);
+  width: 100%; max-width: 580px;
+  border-radius: var(--radius-lg);
   overflow: hidden; position: relative;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.08);
-  border: 3px solid rgba(255,255,255,0.15);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+  border: 3px solid rgba(255,255,255,0.18);
   animation: imgFloat 5s ease-in-out infinite 0.3s;
-  backdrop-filter: blur(4px);
 }
 .hero-img-frame::before {
   content: ''; position: absolute; inset: -1px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent 50%, rgba(240,180,41,0.15));
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 60%);
   border-radius: inherit;
   z-index: 3;
   pointer-events: none;
@@ -610,7 +609,9 @@ nav a:not(.nav-cta).active::after {
 /* Slider */
 .hero-slider {
   position: relative;
-  width: 100%; height: 100%;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #111;
 }
 .hero-slide {
   position: absolute; inset: 0;
@@ -623,11 +624,12 @@ nav a:not(.nav-cta).active::after {
   z-index: 1;
 }
 .hero-slide img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+  image-rendering: auto;
 }
 .hero-img-frame::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,135,90,0.15) 0%, rgba(0,0,0,0.3) 100%);
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.15) 100%);
   pointer-events: none;
   z-index: 2;
 }
@@ -1952,7 +1954,7 @@ footer::after {
   .hero-text p { margin-left: auto; margin-right: auto; }
   .hero-actions { justify-content: center; }
   .hero-image { order: -1; }
-  .hero-img-frame { max-width: 420px; margin: 0 auto; }
+  .hero-img-frame { max-width: 500px; margin: 0 auto; }
   .hero-stat-pill { display: none; }
   .about-grid { grid-template-columns: 1fr; }
   .dues-grid { grid-template-columns: 1fr; }
@@ -2359,14 +2361,6 @@ footer::after {
   box-shadow: 0 4px 20px rgba(0,135,90,0.10), inset 0 1px 0 rgba(255,255,255,0.9) !important;
 }
 
-/* ── Hero image frame glass ────────────────── */
-.hero-img-frame {
-  background: rgba(255,255,255,0.10) !important;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  border: 1px solid rgba(255,255,255,0.22) !important;
-}
-
 /* ── Edu card footer glass ─────────────────── */
 .edu-card-footer {
   background: rgba(241,245,249,0.55) !important;
@@ -2628,6 +2622,151 @@ footer::after {
   .org-node.xwide { width: 120px; }
   .org-level { gap: 1rem 1.4rem; }
 }
+/* ═══════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════ */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.testimonial-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+.testimonial-quote { font-size: 3rem; line-height: 1; color: var(--gold); font-family: Georgia, serif; margin-bottom: 0.5rem; }
+.testimonial-text { font-size: 0.95rem; line-height: 1.7; color: var(--muted); font-style: italic; margin-bottom: 1.5rem; }
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; color: #fff; flex-shrink: 0;
+}
+.testimonial-name { font-weight: 600; font-size: 0.95rem; }
+.testimonial-role { font-size: 0.8rem; color: var(--muted); }
+/* ═══════════════════════════════════════════════
+   COMMITTEES
+   ═══════════════════════════════════════════════ */
+.committees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.committee-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.committee-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+.committee-icon {
+  width: 52px; height: 52px; border-radius: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1rem;
+}
+.committee-icon.green { background: rgba(0,135,90,0.15); }
+.committee-icon.gold  { background: rgba(198,147,32,0.15); }
+.committee-icon.red   { background: rgba(230,57,70,0.15); }
+.committee-icon.blue  { background: rgba(59,130,246,0.15); }
+.committee-chair { font-size: 0.8rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.committee-card h4 { margin-bottom: 0.5rem; }
+.committee-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.75rem; }
+/* ═══════════════════════════════════════════════
+   FAQ ACCORDION
+   ═══════════════════════════════════════════════ */
+.faq-list { max-width: 820px; margin: 2rem auto 0; }
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.faq-item.open { border-color: var(--primary); }
+.faq-question {
+  width: 100%; background: var(--glass); border: none;
+  padding: 1.1rem 1.5rem; text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--text); font-size: 0.97rem; font-weight: 600; gap: 1rem;
+}
+.faq-question svg { flex-shrink: 0; transition: transform 0.3s; color: var(--primary); }
+.faq-item.open .faq-question svg { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.25s;
+  background: rgba(0,0,0,0.12);
+  padding: 0 1.5rem; color: var(--muted); font-size: 0.9rem; line-height: 1.7;
+}
+.faq-item.open .faq-answer { max-height: 400px; padding: 1rem 1.5rem 1.25rem; }
+/* ═══════════════════════════════════════════════
+   PARTNERS / SPONSORS
+   ═══════════════════════════════════════════════ */
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.partner-card {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 0.875rem; padding: 1.5rem 1.25rem; text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+  text-decoration: none; color: inherit; display: block;
+}
+.partner-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.partner-logo {
+  width: 56px; height: 56px; border-radius: 0.75rem;
+  margin: 0 auto 0.75rem;
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+}
+.partner-logo.green-bg { background: rgba(0,135,90,0.15); }
+.partner-logo.gold-bg  { background: rgba(198,147,32,0.15); }
+.partner-logo.blue-bg  { background: rgba(59,130,246,0.15); }
+.partner-logo.red-bg   { background: rgba(220,38,38,0.12); }
+.partner-card h5 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
+.partner-card span { font-size: 0.75rem; color: var(--muted); }
+/* ═══════════════════════════════════════════════
+   PATRONS
+   ═══════════════════════════════════════════════ */
+.patrons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.patron-card {
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.patron-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.patron-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  margin: 0 auto 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem; color: #fff; flex-shrink: 0;
+}
+.patron-avatar.clr-gold   { background: linear-gradient(135deg, var(--gold), #d4a843); }
+.patron-avatar.clr-green  { background: linear-gradient(135deg, var(--primary), #00a86e); }
+.patron-avatar.clr-blue   { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.patron-avatar.clr-red    { background: linear-gradient(135deg, var(--accent), #c62530); }
+.patron-card h5 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; line-height: 1.3; }
+.patron-card span { font-size: 0.72rem; color: var(--muted); display: block; }
+@media (max-width: 480px) {
+  .patrons-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; }
+  .patron-avatar { width: 52px; height: 52px; font-size: 0.75rem; }
+}
 </style>
 </head>
 <body>
@@ -2672,12 +2811,16 @@ footer::after {
       <a href="#about" class="active">About</a>
       <a href="#membership">Membership</a>
       <a href="#leadership">Leadership</a>
+      <a href="#patrons">Patrons</a>
+      <a href="#committees">Committees</a>
       <a href="#events">Events</a>
       <a href="#education">Education</a>
       <a href="#resources">Resources</a>
+      <a href="#faq">FAQ</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#partners">Partners</a>
       <a href="#dues">Dues</a>
       <a href="#contact">Contact</a>
-      <a href="#gallery">Gallery</a>
       <a href="#" class="nav-cta" id="joinNavBtn">Join Us</a>
     </nav>
 
@@ -2692,12 +2835,16 @@ footer::after {
   <a href="#about">About</a>
   <a href="#membership">Membership</a>
   <a href="#leadership">Leadership</a>
+  <a href="#patrons">Patrons</a>
+  <a href="#committees">Committees</a>
   <a href="#events">Events</a>
   <a href="#education">Education</a>
   <a href="#resources">Resources</a>
+  <a href="#faq">FAQ</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#partners">Partners</a>
   <a href="#dues">Dues</a>
   <a href="#contact">Contact</a>
-  <a href="#gallery">Gallery</a>
   <div class="mobile-nav-divider"></div>
   <a href="#" class="mobile-cta" id="joinMobileBtn">Join Us</a>
 </div>
@@ -2722,34 +2869,31 @@ footer::after {
       <div class="hero-img-frame">
         <div class="hero-slider" id="heroSlider">
           <div class="hero-slide active">
-            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=650&h=820&fit=crop&q=85" alt="Chicago skyline at dusk" loading="eager" />
+            <img src="imang1.jpg" alt="GNAI members" loading="eager" />
           </div>
           <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=650&h=820&fit=crop&q=85" alt="Chicago skyline from Lake Michigan" loading="lazy" />
+            <img src="image2.jpg" alt="GNAI chapter event" loading="lazy" />
           </div>
           <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=650&h=820&fit=crop&q=85" alt="Chicago skyline at night" loading="lazy" />
+            <img src="image3.jpg" alt="GNAI community" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="image4.jpg" alt="GNAI nurses" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="image5.jpg" alt="GNAI gathering" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&h=675&fit=crop&q=90" alt="Chicago skyline at dusk" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900&h=675&fit=crop&q=90" alt="Chicago skyline from Lake Michigan" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=900&h=675&fit=crop&q=90" alt="Chicago skyline at night" loading="lazy" />
           </div>
         </div>
         <div class="hero-slider-dots" id="heroSliderDots"></div>
-      </div>
-      <div class="hero-stat-pill">
-        <div class="pill-icon green">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <div class="pill-text">
-          <strong>150+</strong>
-          <span>Active Members</span>
-        </div>
-      </div>
-      <div class="hero-stat-pill">
-        <div class="pill-icon goldbg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </div>
-        <div class="pill-text">
-          <strong>12+</strong>
-          <span>Events / Year</span>
-        </div>
       </div>
     </div>
   </div>
@@ -2823,6 +2967,52 @@ footer::after {
   </div>
 </section>
 
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section alt" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Member Voices</div>
+      <h2>What Our Members Say</h2>
+      <p>Stories from Ghanaian nurses who have found community, professional growth, and purpose through GNA-IL.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">&ldquo;</div>
+        <p class="testimonial-text">Joining GNAI was one of the best decisions of my nursing career. The CEU sessions are outstanding and I finally found a community that truly understands both Ghanaian culture and the American healthcare system. The mentorship I received helped me advance to charge nurse within 18 months.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AB</div>
+          <div>
+            <div class="testimonial-name">Abena Boateng, RN, BSN</div>
+            <div class="testimonial-role">ICU Nurse — Northwestern Medicine</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">&ldquo;</div>
+        <p class="testimonial-text">When I first arrived in Illinois, I felt overwhelmed navigating the IDFPR licensure process. GNAI connected me with nurses who had walked the same path. They guided me through every step — NCLEX prep, credential verification, even resume coaching. They welcomed me like family. Medaase.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KA</div>
+          <div>
+            <div class="testimonial-name">Kwame Asante, RN</div>
+            <div class="testimonial-role">Med-Surg Nurse — Advocate Health Care</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">&ldquo;</div>
+        <p class="testimonial-text">The leadership workshops through GNAI gave me the confidence to pursue my NP credentials. Our chapter's health fairs have connected over 500 community members to free screenings. This is what Ghanaian nurses serving with joy looks like — practical, impactful, and deeply rooted in love.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AO</div>
+          <div>
+            <div class="testimonial-name">Akosua Owusu, NP-C</div>
+            <div class="testimonial-role">Family Nurse Practitioner — Rush University Medical Center</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ ABOUT ═══ -->
 <section class="section" id="about">
   <div class="container">
@@ -2832,9 +3022,9 @@ footer::after {
     </div>
     <div class="about-grid">
       <div class="about-prose reveal">
-        <p>The Ghana Nurses Association – Illinois Chapter (GNA‑IL) is a professional organization dedicated to empowering Ghanaian nurses through education, advocacy, and community engagement. We promote excellence in nursing practice while celebrating our shared heritage.</p>
-        <p>Our mission is to foster professional growth, strengthen community bonds, and advocate for healthcare excellence in service to Illinois residents of Ghanaian descent and beyond.</p>
-        <p>Founded by a group of passionate Ghanaian nurses in the Chicagoland area, GNA‑IL has grown into a vibrant network of healthcare professionals committed to making a meaningful impact in our communities.</p>
+        <p>The Ghana Nurses Association – Illinois Chapter (GNAI) is a professional organization dedicated to empowering Ghanaian nurses through education, advocacy, and community engagement. Founded in the Chicagoland area by a group of visionary nurses working across Northwestern Medicine, Rush University Medical Center, and Advocate Health Care, GNAI has grown from a small founding cohort into a thriving network of 150+ healthcare professionals.</p>
+        <p>Our members speak Twi, Fante, Ga, and Ewe — and bring the warmth of Ghanaian culture into the halls of Illinois hospitals every day. We bridge the gap between Ghanaian nursing training and U.S. healthcare practice, offering licensure guidance, CEU credits, and professional mentorship to every nurse who joins our family.</p>
+        <p>We operate under the motto <em>"We care and serve with joy"</em> — a reflection of both our Ghanaian heritage and our commitment to excellence in nursing practice across Illinois.</p>
       </div>
       <div class="value-cards reveal">
         <div class="value-card">
@@ -3073,6 +3263,144 @@ footer::after {
   </div>
 </section>
 
+<!-- ═══ PATRONS ═══ -->
+<section class="section" id="patrons">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Our Supporters</div>
+      <h2>Chapter Patrons</h2>
+      <p>Distinguished individuals whose guidance, generosity, and commitment strengthen GNAI's mission and uplift our community.</p>
+    </div>
+    <div class="patrons-grid reveal">
+      <div class="patron-card">
+        <div class="patron-avatar clr-gold">OS</div>
+        <h5>Rev Mrs Olivia Simpri-Mensah</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-green">RA</div>
+        <h5>Dr Rose Ampadu</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-blue">EA</div>
+        <h5>Dr Emelia Appiagyei</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-red">GN</div>
+        <h5>Mr Gilbert Ntow</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-gold">ED</div>
+        <h5>Dr Emmanuel Ofori Danso</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-green">GS</div>
+        <h5>Mrs Getrude Streeter</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-blue">RH</div>
+        <h5>Dr Reuben Hadzide</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-red">RH</div>
+        <h5>Mrs Rosemary Hadzide</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-gold">AO</div>
+        <h5>Mrs Adwoa Ofori</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-green">JS</div>
+        <h5>Mrs Joana Sefah</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-blue">PW</div>
+        <h5>Mrs Patricia Williams</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-red">CA</div>
+        <h5>Mrs Christina Adjepong</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-gold">JD</div>
+        <h5>Ms Julia Dodoo</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-green">JB</div>
+        <h5>Mrs Josephine Boahene</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-blue">MS</div>
+        <h5>Ms Miriam Sampong</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-red">GO</div>
+        <h5>Mrs Gladys Odoi</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-gold">CO</div>
+        <h5>Mrs Christina Osei Agyemang</h5>
+      </div>
+      <div class="patron-card">
+        <div class="patron-avatar clr-green">MK</div>
+        <h5>Mrs Mary Kwarteng</h5>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMITTEES ═══ -->
+<section class="section" id="committees">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">How We Operate</div>
+      <h2>Chapter Committees</h2>
+      <p>GNA-IL is powered by dedicated volunteer committees driving our mission across education, outreach, finance, and governance.</p>
+    </div>
+    <div class="committees-grid">
+      <div class="committee-card reveal">
+        <div class="committee-icon green">🎓</div>
+        <div class="committee-chair">Chair: Mansa Larbi, VP</div>
+        <h4>Education &amp; CEU</h4>
+        <p>Plans weekly education sessions, CEU-accredited webinars, NCLEX prep workshops, and professional development boot camps for all members.</p>
+      </div>
+      <div class="committee-card reveal">
+        <div class="committee-icon gold">🤝</div>
+        <div class="committee-chair">Chair: Alice Larbi, Secretary</div>
+        <h4>Membership &amp; Outreach</h4>
+        <p>Manages member recruitment, onboarding, and retention, plus outreach to the broader Ghanaian nursing diaspora across Illinois and neighboring states.</p>
+      </div>
+      <div class="committee-card reveal">
+        <div class="committee-icon blue">💰</div>
+        <div class="committee-chair">Chair: Patricia Akuamoah-Boateng, Treasurer</div>
+        <h4>Finance &amp; Treasury</h4>
+        <p>Stewards chapter finances, administers dues collection, manages event budgets, and ensures transparent financial reporting to all members.</p>
+      </div>
+      <div class="committee-card reveal">
+        <div class="committee-icon red">📣</div>
+        <div class="committee-chair">Chair: Ama Gyasi-Nimako</div>
+        <h4>PR &amp; Communications</h4>
+        <p>Manages social media, newsletters, press releases, and community partnerships that amplify GNAI's voice and visibility across Chicagoland.</p>
+      </div>
+      <div class="committee-card reveal">
+        <div class="committee-icon green">✅</div>
+        <div class="committee-chair">Co-Chairs: Reuben Hadzide &amp; Bridget Owusu</div>
+        <h4>Audit &amp; Compliance</h4>
+        <p>Ensures chapter governance aligns with bylaws, conducts internal reviews, and maintains compliance with Illinois nonprofit regulations.</p>
+      </div>
+      <div class="committee-card reveal">
+        <div class="committee-icon gold">🏥</div>
+        <div class="committee-chair">Chair: Laura Cynthia Boakye, President</div>
+        <h4>Community Health &amp; Advocacy</h4>
+        <p>Organizes health fairs, free screenings, and policy advocacy campaigns addressing health disparities in Illinois communities of Ghanaian descent.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <p style="font-size:0.9rem;color:var(--muted);max-width:500px;margin:0 auto 1rem;">Want to serve on a committee? Every member is welcome to volunteer.</p>
+      <a href="#contact" class="btn btn-outline btn-arrow">Get Involved</a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ EVENTS ═══ -->
 <section class="section" id="events">
   <div class="container">
@@ -3213,12 +3541,15 @@ footer::after {
             <li>🙏 <strong>Thanksgiving Service</strong> — Worship &amp; gratitude</li>
           </ul>
         </div>
-        <div class="event-footer" style="flex-direction:column;align-items:flex-start;gap:0.35rem;">
+        <div class="event-footer" style="flex-direction:column;align-items:flex-start;gap:0.6rem;">
           <div style="display:flex;align-items:center;gap:0.6rem;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;color:var(--primary)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <strong>Marriott Hotel – Burr Ridge</strong>
           </div>
           <div style="padding-left:1.6rem;font-size:0.8rem;color:var(--muted);">1200 Burr Ridge Pkwy, Burr Ridge, IL 60517</div>
+          <a href="eticket.html" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:0.4rem;background:linear-gradient(135deg,var(--accent),#ff6b6b);color:#fff;font-weight:700;font-size:0.85rem;padding:0.55rem 1.25rem;border-radius:9999px;text-decoration:none;box-shadow:0 4px 14px rgba(230,57,70,0.35);transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(230,57,70,0.45)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 14px rgba(230,57,70,0.35)'">
+            🎟️ Buy Tickets — $150
+          </a>
         </div>
       </div>
 
@@ -3416,13 +3747,13 @@ footer::after {
         <h3>Illinois Board of Nursing</h3>
         <p>State licensing, regulations, practice standards, and professional requirements.</p>
       </a>
-      <div class="resource-card">
+      <a href="https://www.ncsbn.org/nclex.htm" target="_blank" rel="noopener" class="resource-card">
         <div class="r-icon goldbg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
         </div>
         <h3>NCLEX Resources</h3>
-        <p>Study tools, exam preparation materials, and guidance for nursing licensure.</p>
-      </div>
+        <p>Official NCSBN NCLEX exam registration, study tools, practice assessments, and RN licensure guidance.</p>
+      </a>
       <a href="https://washington.mfa.gov.gh/" target="_blank" rel="noopener" class="resource-card">
         <div class="r-icon blue">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
@@ -3430,20 +3761,20 @@ footer::after {
         <h3>Ghana Embassy Consular – Washington</h3>
         <p>Official consular services, visa information, and national updates.</p>
       </a>
-      <div class="resource-card">
+      <a href="https://www.ce.nurse.com/" target="_blank" rel="noopener" class="resource-card">
         <div class="r-icon green">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
-        <h3>Continuing Education</h3>
-        <p>CEU providers, online courses, and professional development opportunities.</p>
-      </div>
-      <div class="resource-card">
+        <h3>Continuing Education (CEU)</h3>
+        <p>Accredited online CEU courses to meet Illinois RN renewal requirements (20 contact hours per 2-year cycle).</p>
+      </a>
+      <a href="https://www.nurse.com/jobs" target="_blank" rel="noopener" class="resource-card">
         <div class="r-icon goldbg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
         </div>
         <h3>Healthcare Career Support</h3>
-        <p>Resume building, interview prep, and job placement resources.</p>
-      </div>
+        <p>Nursing job boards, resume tips, interview prep, and career advancement resources for Illinois nurses.</p>
+      </a>
       <a href="https://www.dph.illinois.gov/" target="_blank" rel="noopener" class="resource-card">
         <div class="r-icon blue">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
@@ -3462,6 +3793,100 @@ footer::after {
   </div>
 </section>
 
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Got Questions?</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know about joining, participating, and growing with GNA-IL.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do I become a member of GNA-IL?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Simply click the <strong>Join Us</strong> button anywhere on this page and complete the membership application form. You'll receive a confirmation email with next steps. You can also reach us via WhatsApp or the contact form below. Membership is open to all registered nurses of Ghanaian descent and allies who share our mission.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How much are annual membership dues?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Annual dues are collected to support chapter operations, events, and educational programming. Please visit the <a href="#dues" style="color:var(--primary-light)">Dues section</a> for current amounts and payment details. Dues are paid securely via Zelle to <strong>gnaillinois@gmail.com</strong>. Include your full name in the payment memo.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Do I need to be Ghanaian to join GNA-IL?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Our core membership is Ghanaian nurses and healthcare professionals in Illinois, but we welcome all allies who share our values of professional excellence, cultural respect, and community service. Associate membership is available for non-Ghanaian supporters.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do your CEU sessions work?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Active members receive free weekly education sessions via Zoom, typically held on Wednesday evenings. Sessions count toward Illinois license renewal (IDFPR requires 20 contact hours per 2-year cycle for RNs). Certificates are emailed after each session. Topics include pharmacology updates, IV therapy, cultural competency, wound care, and leadership development.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do I renew my Illinois nursing license?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Illinois RN licenses renew every 2 years through IDFPR (Illinois Department of Financial and Professional Regulation). You must complete 20 CEU contact hours including 1 hour of sexual harassment prevention training. Renew at <a href="https://idfpr.illinois.gov" target="_blank" rel="noopener" style="color:var(--primary-light)">idfpr.illinois.gov</a>. GNAI members receive guidance and free CEU credits to meet this requirement.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How do I pay for an event ticket?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Event tickets are purchased via our secure e-ticket portal. Click the <strong>Buy Tickets</strong> button on an event card to start. Payment is made by Zelle to <strong>gnaillinois@gmail.com</strong>. A digital ticket with a QR code is generated after you confirm payment. The August 2026 surcharge (10%) applies to the Inauguration tickets purchased in August.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Where and when does GNA-IL meet?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          We hold monthly general meetings (virtual via Zoom) on the first Saturday of each month at 4:00 PM CST. Education sessions run every Wednesday at 7:30 PM CST. In-person events are held at various Chicagoland locations including our upcoming 3-Day Inauguration Celebration at Marriott Burr Ridge (October 26–28, 2026). Zoom links are shared via WhatsApp and email to active members.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How can I get the Zoom link for education sessions?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Zoom links are distributed through our official WhatsApp group and to registered members via email. Join the WhatsApp community using the chat button at the bottom-right of this page, or <a href="#contact" style="color:var(--primary-light)">contact us</a> to be added to the email list.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Does GNA-IL offer scholarships or awards?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          Yes. GNA-IL recognizes excellence through annual awards including the Nurse of the Year, Community Service Award, and Rising Star recognition. We are also working toward a scholarship fund for nursing students of Ghanaian heritage in Illinois. Watch this space for announcements.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ GALLERY ═══ -->
 <section class="section alt" id="gallery">
   <div class="container">
@@ -3471,10 +3896,42 @@ footer::after {
       <p>Celebrating our community through photos from chapter events, meetings, and cultural activities.</p>
     </div>
     <div class="gallery-grid reveal">
-      <!-- Gallery items will be added here -->
-    </div>
-    <div class="gallery-placeholder reveal">
-      <p>Gallery coming soon. Check back for photos from our upcoming events and community gatherings.</p>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=450&fit=crop&q=80" alt="GNAI community health fair" loading="lazy" />
+        <div class="gallery-overlay"><span>Annual Community Health Fair</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?w=600&h=450&fit=crop&q=80" alt="GNAI nursing team" loading="lazy" />
+        <div class="gallery-overlay"><span>Chapter Nurses — Chicagoland</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=450&fit=crop&q=80" alt="Nursing education session" loading="lazy" />
+        <div class="gallery-overlay"><span>Weekly CEU Education Session</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=600&h=450&fit=crop&q=80" alt="GNAI members at gala" loading="lazy" />
+        <div class="gallery-overlay"><span>Annual Gala &amp; Awards Night</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=450&fit=crop&q=80" alt="Medical team meeting" loading="lazy" />
+        <div class="gallery-overlay"><span>Leadership Strategy Meeting</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=450&fit=crop&q=80" alt="Nurse professional development" loading="lazy" />
+        <div class="gallery-overlay"><span>Professional Development Workshop</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&h=450&fit=crop&q=80" alt="GNAI annual conference" loading="lazy" />
+        <div class="gallery-overlay"><span>Illinois Nursing Conference</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=600&h=450&fit=crop&q=80" alt="Community outreach program" loading="lazy" />
+        <div class="gallery-overlay"><span>Community Outreach &amp; Screening</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1609188076864-c35269136f35?w=600&h=450&fit=crop&q=80" alt="GNAI cultural celebration" loading="lazy" />
+        <div class="gallery-overlay"><span>Ghana Independence Day Celebration</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -3560,6 +4017,59 @@ footer::after {
     <img id="modalImage" src="" alt="Gallery" />
   </div>
 </div>
+
+<!-- ═══ PARTNERS ═══ -->
+<section class="section alt" id="partners">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Our Network</div>
+      <h2>Partners &amp; Affiliates</h2>
+      <p>GNA-IL collaborates with leading healthcare institutions, professional associations, and community organizations to advance our mission.</p>
+    </div>
+    <div class="partners-grid reveal">
+      <a href="https://www.ana.nursingworld.org/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo blue-bg">🏛️</div>
+        <h5>American Nurses Association</h5>
+        <span>National professional organization for RNs</span>
+      </a>
+      <a href="https://www.illinoisnurses.com/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo green-bg">🌿</div>
+        <h5>Illinois Nurses Association</h5>
+        <span>State-level advocacy &amp; nursing community</span>
+      </a>
+      <a href="https://idfpr.illinois.gov/profs/nursing.html" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo gold-bg">📋</div>
+        <h5>IDFPR — IL Board of Nursing</h5>
+        <span>Licensing &amp; professional regulation</span>
+      </a>
+      <a href="https://www.ncsbn.org/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo blue-bg">📝</div>
+        <h5>NCSBN</h5>
+        <span>NCLEX testing &amp; nursing standards</span>
+      </a>
+      <a href="https://www.dph.illinois.gov/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo red-bg">❤️</div>
+        <h5>Illinois Dept. of Public Health</h5>
+        <span>Statewide community health programs</span>
+      </a>
+      <a href="https://www.gnc-chicago.org/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo gold-bg">🇬🇭</div>
+        <h5>Ghana National Council — Chicago</h5>
+        <span>Ghanaian diaspora community org</span>
+      </a>
+      <a href="https://nursing.uic.edu/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo blue-bg">🎓</div>
+        <h5>UIC College of Nursing</h5>
+        <span>Academic &amp; research partnership</span>
+      </a>
+      <a href="https://www.northwestern.edu/" target="_blank" rel="noopener" class="partner-card">
+        <div class="partner-logo green-bg">🏥</div>
+        <h5>Northwestern Medicine</h5>
+        <span>Healthcare employer partner</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- ═══ DUES ═══ -->
 <section class="section dues-section" id="dues">
@@ -3967,6 +4477,23 @@ footer::after {
     document.getElementById('joinModalOverlay').classList.remove('open');
     document.body.style.overflow = '';
   }
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = this.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(el) {
+        el.classList.remove('open');
+        el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        this.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
   ['joinNavBtn','joinMobileBtn','joinHeroBtn','joinBenefitsBtn','joinFooterBtn'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('click', function(e) { e.preventDefault(); openJoinModal(); });

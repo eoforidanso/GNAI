@@ -41,7 +41,7 @@ async function build() {
   fs.writeFileSync(path.join(DIST, 'index.html'), minified, 'utf8');
 
   // Copy static assets
-  const assets = ['Logo.png', 'auth.js'];
+  const assets = ['Logo.png', 'auth.js', 'eticket.html', 'imang1.jpg', 'image2.jpg', 'image3.jpg', 'image4.jpg', 'image5.jpg'];
   for (const asset of assets) {
     const src = path.resolve(__dirname, asset);
     if (fs.existsSync(src)) {

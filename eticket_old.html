@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GNA-Illinois | Inauguration Celebration — E-Ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<!-- QR code generator (no server required) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --green:#00875a; --green-d:#005c3a; --green-l:#00b378; --green-p:#e8f7f0;
+  --gold:#c69320;  --gold-l:#f0b429;  --gold-p:#fdf6e3;
+  --red:#e63946;   --red-p:#fde8ea;
+  --dark:#0a0f18;  --text:#1a2332;    --muted:#5a6a7c;
+  --light:#f6f9fc; --white:#ffffff;   --border:#dfe6ee;
+  --r:16px; --r-lg:24px; --r-full:9999px;
+  --sh:0 4px 16px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.04);
+  --sh-lg:0 16px 48px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#f0f4f3;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 10% 0%,rgba(0,135,90,.07),transparent),
+    radial-gradient(ellipse 100% 80% at 90% 100%,rgba(198,147,32,.05),transparent);
+  color:var(--text); line-height:1.7; min-height:100vh;
+  background-attachment:fixed;
+}
+
+/* ─── HEADER ─── */
+.site-header{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:1rem 2rem;
+  display:flex; align-items:center; gap:1rem;
+  position:sticky; top:0; z-index:50;
+}
+.site-header .brand-text strong{
+  font-family:'Playfair Display',serif; font-size:1rem; color:var(--green);
+}
+.site-header .brand-text span{
+  display:block; font-size:.7rem; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.05em;
+}
+.logo-circle{
+  width:44px; height:44px; border-radius:12px;
+  background:linear-gradient(135deg,var(--green),var(--green-l));
+  display:grid; place-items:center; flex-shrink:0;
+}
+.logo-circle svg{width:22px;height:22px;color:#fff;}
+
+/* ─── HERO BANNER ─── */
+.hero-banner{
+  background:linear-gradient(135deg,#021a0e 0%,#00502e 60%,#003d23 100%);
+  padding:4rem 2rem 5rem;
+  text-align:center; position:relative; overflow:hidden;
+}
+.hero-banner::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%,rgba(0,179,120,.12),transparent),
+    radial-gradient(ellipse 60% 50% at 80% 70%,rgba(198,147,32,.1),transparent);
+  pointer-events:none;
+}
+/* Ghana flag stripe */
+.flag-bar{display:flex;height:7px;width:100%;}
+.flag-bar span{flex:1;}
+.flag-bar .g{background:#006B3F;}
+.flag-bar .y{background:#FCD20F;}
+.flag-bar .r{background:#CE1126;}
+
+.hero-banner .eyebrow{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+  border-radius:var(--r-full); padding:.35rem 1rem;
+  font-size:.75rem; font-weight:700; color:#f0b429;
+  letter-spacing:.1em; text-transform:uppercase;
+  margin-bottom:1.25rem; position:relative; z-index:1;
+}
+.hero-banner h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.4rem); font-weight:900;
+  color:#fff; line-height:1.15; position:relative; z-index:1;
+  margin-bottom:.75rem;
+}
+.hero-banner h1 span{color:#f0b429;}
+.hero-banner .sub{
+  font-family:'Lora',serif; font-size:1.1rem; color:rgba(255,255,255,.75);
+  max-width:560px; margin:0 auto 2rem; position:relative; z-index:1;
+}
+.hero-meta{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;
+  position:relative; z-index:1;
+}
+.hero-meta .badge{
+  display:flex; align-items:center; gap:.5rem;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+  border-radius:var(--r-full); padding:.5rem 1.1rem;
+  font-size:.82rem; font-weight:600; color:#fff;
+}
+.hero-meta .badge svg{width:15px;height:15px;flex-shrink:0;opacity:.8;}
+
+/* ─── LAYOUT ─── */
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+.section{padding:4rem 0;}
+
+/* ─── TIER CARDS ─── */
+.tier-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem; margin-top:2.5rem;
+}
+.tier-card{
+  background:var(--white); border-radius:var(--r-lg);
+  border:2px solid var(--border);
+  box-shadow:var(--sh); overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),
+              box-shadow .35s ease, border-color .35s ease;
+  position:relative;
+}
+.tier-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--sh-lg);
+}
+.tier-card.featured{
+  border-color:var(--gold);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(198,147,32,.18),var(--sh);
+}
+.tier-card.featured:hover{transform:translateY(-12px);}
+
+.best-value{
+  position:absolute; top:14px; right:14px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:#fff; font-size:.68rem; font-weight:800;
+  padding:.25rem .7rem; border-radius:var(--r-full);
+  text-transform:uppercase; letter-spacing:.08em;
+}
+.tier-top{
+  padding:1.75rem 1.75rem 1.25rem;
+  border-bottom:1px solid var(--border);
+}
+.tier-icon{
+  width:52px; height:52px; border-radius:14px;
+  display:grid; place-items:center; font-size:1.5rem;
+  margin-bottom:1rem;
+}
+.tier-icon.green{background:var(--green-p); color:var(--green);}
+.tier-icon.gold {background:var(--gold-p);  color:var(--gold);}
+.tier-icon.dark {background:linear-gradient(135deg,#021a0e,#00502e); color:#f0b429;}
+
+.tier-top h3{font-size:1.2rem;font-weight:800;color:var(--dark);margin-bottom:.2rem;}
+.tier-top .tier-desc{font-size:.85rem;color:var(--muted);}
+
+.tier-price{
+  padding:1.25rem 1.75rem;
+  border-bottom:1px solid var(--border);
+}
+.tier-price .amount{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem; font-weight:900; color:var(--dark); line-height:1;
+}
+.tier-price .amount sup{font-size:1.1rem;vertical-align:super;}
+.tier-price .per{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+
+.tier-perks{
+  padding:1.25rem 1.75rem; flex:1;
+  list-style:none; display:flex; flex-direction:column; gap:.6rem;
+}
+.tier-perks li{
+  display:flex; gap:.7rem; align-items:flex-start;
+  font-size:.88rem; color:var(--text);
+}
+.tier-perks li .check{
+  width:18px; height:18px; border-radius:50%;
+  background:var(--green-p); color:var(--green);
+  display:grid; place-items:center; flex-shrink:0; margin-top:1px;
+  font-size:.7rem;
+}
+.tier-perks li.dim{color:var(--muted);}
+.tier-perks li.dim .check{background:var(--light);color:var(--border);}
+
+.tier-cta{
+  padding:1.25rem 1.75rem;
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:.5rem; font-weight:700; border-radius:var(--r-full);
+  cursor:pointer; border:none; width:100%;
+  padding:.85rem 1.5rem; font-size:.95rem;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  text-decoration:none;
+}
+.btn-green{
+  background:linear-gradient(135deg,var(--green),var(--green-l));
+  color:#fff;
+  box-shadow:0 4px 16px rgba(0,135,90,.3);
+}
+.btn-green:hover{
+  background:linear-gradient(135deg,var(--green-d),var(--green));
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(0,135,90,.4);
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:#fff;
+  box-shadow:0 4px 16px rgba(198,147,32,.35);
+}
+.btn-gold:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(198,147,32,.45);
+}
+.btn-dark{
+  background:linear-gradient(135deg,#021a0e,#00502e);
+  color:#f0b429;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.btn-dark:hover{transform:translateY(-2px);}
+
+/* ─── SECTION HEADING ─── */
+.sec-label{
+  font-size:.75rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--green);
+  display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;
+}
+.sec-label::before{
+  content:'';width:24px;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-l));
+  border-radius:2px;
+}
+.sec-heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;
+  background:linear-gradient(135deg,var(--dark) 20%,var(--green) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.sec-sub{font-family:'Lora',serif;font-size:1rem;color:var(--muted);margin-top:.5rem;max-width:580px;}
+
+/* ─── WHAT'S INCLUDED ─── */
+.days-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;
+  margin-top:2rem;
+}
+.day-card{
+  background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  padding:1.5rem;box-shadow:var(--sh);
+  display:flex;flex-direction:column;gap:.75rem;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.day-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);}
+.day-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  padding:.25rem .75rem;border-radius:var(--r-full);width:fit-content;
+}
+.day-badge.oct26{background:var(--green-p);color:var(--green);}
+.day-badge.oct27{background:var(--gold-p);color:var(--gold);}
+.day-badge.oct28{background:var(--red-p);color:var(--red);}
+.day-card h4{font-size:1.05rem;font-weight:700;color:var(--dark);}
+.day-card p{font-family:'Lora',serif;font-size:.88rem;color:var(--muted);line-height:1.7;}
+.day-card .day-icon{font-size:1.8rem;}
+
+/* ─── TICKET MODAL ─── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(2,26,14,.7);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--white);border-radius:var(--r-lg);
+  width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,.25);
+}
+.modal-header{
+  background:linear-gradient(135deg,#021a0e,#00502e);
+  padding:1.5rem 2rem; border-radius:var(--r-lg) var(--r-lg) 0 0;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.modal-header h3{
+  font-family:'Playfair Display',serif;font-size:1.25rem;
+  font-weight:800;color:#fff;
+}
+.modal-close{
+  background:rgba(255,255,255,.12);border:none;cursor:pointer;
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-size:1.1rem;
+  transition:background .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.22);}
+
+.modal-body{padding:1.75rem 2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem;}
+.form-group label{font-size:.8rem;font-weight:600;color:var(--dark);}
+.form-group input,.form-group select{
+  border:1.5px solid var(--border);border-radius:.6rem;
+  padding:.65rem .9rem;font-size:.9rem;font-family:'Inter',sans-serif;
+  color:var(--text);background:var(--light);
+  transition:border-color .25s,box-shadow .25s;outline:none;
+}
+.form-group input:focus,.form-group select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(0,135,90,.1);
+  background:#fff;
+}
+.ticket-summary{
+  background:var(--green-p);border:1px solid rgba(0,135,90,.2);
+  border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.25rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.ticket-summary .ts-label{font-size:.82rem;color:var(--green);font-weight:600;}
+.ticket-summary .ts-price{
+  font-family:'Playfair Display',serif;font-size:1.4rem;
+  font-weight:900;color:var(--green);
+}
+
+/* ─── PRINTED TICKET ─── */
+.ticket-wrap{display:none;padding:2rem 0;}
+.ticket-wrap.show{display:block;}
+.ticket{
+  max-width:680px;margin:0 auto;
+  background:linear-gradient(135deg,#021a0e 0%,#003d23 100%);
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.3);
+  font-family:'Inter',sans-serif;
+  position:relative;
+}
+/* Perforated tear line */
+.tear-line{
+  display:flex;align-items:center;height:2px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.3) 10px,transparent 10px,transparent 18px);
+  position:relative;margin:0 1.5rem;
+}
+.tear-circle{
+  width:28px;height:28px;border-radius:50%;
+  background:#f0f4f3;position:absolute;top:50%;transform:translateY(-50%);
+  flex-shrink:0;
+}
+.tear-circle.left{left:-42px;}
+.tear-circle.right{right:-42px;}
+
+.ticket-main{padding:2rem 2.5rem;}
+.ticket-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;}
+.ticket-org{flex:1;}
+.ticket-org .org-name{
+  font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;
+  color:#fff;line-height:1.2;margin-bottom:.2rem;
+}
+.ticket-org .org-tag{
+  font-size:.7rem;font-weight:700;color:#f0b429;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.ticket-flag{display:flex;flex-direction:column;gap:2px;width:32px;}
+.ticket-flag span{height:8px;border-radius:2px;}
+.ticket-flag .g{background:#006B3F;}
+.ticket-flag .y{background:#FCD20F;}
+.ticket-flag .r{background:#CE1126;}
+
+.ticket-event{
+  border-top:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding:1.25rem 0; margin-bottom:1.25rem;
+}
+.ticket-event h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem;font-weight:900;color:#fff;line-height:1.2;margin-bottom:.4rem;
+}
+.ticket-event .event-sub{font-size:.85rem;color:rgba(255,255,255,.65);}
+
+.ticket-details{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;
+}
+.td-item .td-label{font-size:.65rem;font-weight:700;color:#f0b429;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;}
+.td-item .td-value{font-size:.9rem;font-weight:600;color:#fff;}
+.td-item .td-value.small{font-size:.8rem;}
+
+.ticket-type-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  border-radius:var(--r-full);padding:.4rem 1rem;
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:1.25rem;
+}
+.ticket-type-badge.standard{background:rgba(0,135,90,.25);color:#00e09b;border:1px solid rgba(0,224,155,.2);}
+.ticket-type-badge.full{background:rgba(198,147,32,.2);color:#f0b429;border:1px solid rgba(240,180,41,.25);}
+.ticket-type-badge.vip{background:rgba(230,57,70,.2);color:#ff8a91;border:1px solid rgba(230,57,70,.3);}
+
+.ticket-stub{
+  background:rgba(255,255,255,.04);
+  padding:1.25rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.stub-info{flex:1;}
+.stub-info .attendee-name{font-size:1rem;font-weight:700;color:#fff;}
+.stub-info .ticket-num{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:.2rem;font-family:monospace;letter-spacing:.06em;}
+#qrcode{background:#fff;padding:6px;border-radius:8px;width:80px;height:80px;flex-shrink:0;}
+#qrcode canvas,#qrcode img{width:68px!important;height:68px!important;}
+
+.ticket-days-strip{
+  display:flex;
+  background:rgba(255,255,255,.04);
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.ticket-days-strip .day{
+  flex:1;padding:.75rem .5rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,.06);
+  font-size:.7rem;color:rgba(255,255,255,.6);
+}
+.ticket-days-strip .day:last-child{border-right:none;}
+.ticket-days-strip .day strong{display:block;font-size:.78rem;color:#fff;margin-bottom:.1rem;}
+.ticket-days-strip .day.active strong{color:#f0b429;}
+.ticket-days-strip .day.active{color:rgba(240,180,41,.7);}
+
+.print-btn{
+  display:flex;justify-content:center;gap:1rem;margin-top:1.5rem;
+  flex-wrap:wrap;
+}
+
+/* ─── VENUE ─── */
+.venue-card{
+  background:var(--white);border-radius:var(--r-lg);
+  border:1px solid var(--border);padding:2rem;
+  box-shadow:var(--sh);display:flex;gap:2rem;
+  flex-wrap:wrap;align-items:flex-start;
+}
+.venue-icon{
+  width:56px;height:56px;border-radius:16px;
+  background:var(--green-p);color:var(--green);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.venue-icon svg{width:26px;height:26px;}
+.venue-info h4{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:.3rem;}
+.venue-info p{font-size:.9rem;color:var(--muted);}
+.venue-info .addr{font-family:'Lora',serif;font-style:italic;margin-top:.25rem;}
+
+/* ─── FOOTER ─── */
+footer{
+  background:linear-gradient(135deg,#021a0e,#003d23);
+  color:rgba(255,255,255,.6);text-align:center;
+  padding:2.5rem 1rem;font-size:.85rem;
+}
+footer strong{color:#f0b429;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:540px){
+  .form-row{grid-template-columns:1fr;}
+  .ticket-details{grid-template-columns:1fr;}
+  .ticket-main{padding:1.5rem;}
+  .ticket-stub{flex-direction:column;align-items:flex-start;}
+}
+
+/* ─── ZELLE STEP ─── */
+.zelle-step { display:none; }
+.zelle-step.show { display:block; }
+.form-step.hide { display:none; }
+
+.zelle-box{
+  background:linear-gradient(135deg,#021a0e,#003d23);
+  border-radius:var(--r); padding:1.5rem;
+  text-align:center; margin-bottom:1.25rem;
+}
+.zelle-box .zelle-logo{
+  font-size:.7rem;font-weight:900;letter-spacing:.15em;
+  color:#6c3bff;background:#fff;display:inline-block;
+  padding:.2rem .65rem;border-radius:4px;margin-bottom:.85rem;
+}
+.zelle-amount{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;font-weight:900;color:#f0b429;line-height:1;
+  margin-bottom:.2rem;
+}
+.zelle-amount-note{font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:1.1rem;}
+.zelle-email-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--r-full);padding:.6rem 1.25rem;
+  font-size:.9rem;font-weight:700;color:#fff;cursor:pointer;
+  transition:background .2s;font-family:'Inter',sans-serif;
+  width:100%;justify-content:center;margin-bottom:.5rem;
+}
+.zelle-email-btn:hover{background:rgba(255,255,255,.18);}
+.zelle-email-btn svg{width:16px;height:16px;flex-shrink:0;}
+.zelle-copied{
+  font-size:.75rem;color:#00e09b;
+  opacity:0;transition:opacity .3s;
+  margin-bottom:.75rem;
+}
+.zelle-qr{
+  margin:0 auto .75rem;width:100px;height:100px;
+  border-radius:10px;overflow:hidden;background:#fff;padding:4px;
+}
+.zelle-qr img{width:100%;height:100%;display:block;}
+.zelle-steps{
+  text-align:left;background:rgba(255,255,255,.05);
+  border-radius:var(--r);padding:1rem 1.25rem;
+  margin-bottom:1.25rem;
+}
+.zelle-steps li{
+  font-size:.83rem;color:rgba(255,255,255,.8);
+  padding:.3rem 0;display:flex;align-items:flex-start;gap:.6rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.zelle-steps li:last-child{border-bottom:none;}
+.zelle-steps li .sn{
+  background:#f0b429;color:#021a0e;border-radius:50%;
+  width:18px;height:18px;font-size:.7rem;font-weight:800;
+  display:grid;place-items:center;flex-shrink:0;margin-top:1px;
+}
+.confirm-check-row{
+  display:flex;align-items:center;gap:.65rem;
+  background:var(--green-p);border:1px solid rgba(0,135,90,.25);
+  border-radius:.6rem;padding:.75rem 1rem;margin-bottom:1rem;
+  cursor:pointer;
+}
+.confirm-check-row input{width:18px;height:18px;accent-color:var(--green);cursor:pointer;}
+.confirm-check-row label{font-size:.85rem;font-weight:600;color:var(--green);cursor:pointer;}
+
+/* ─── PRINT ─── */
+@media print{
+  body{background:#fff!important;}
+  .no-print{display:none!important;}
+  .ticket-wrap{display:block!important;}
+  .ticket{box-shadow:none;border:1px solid #ddd;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="site-header no-print">
+  <div class="logo-circle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2a5 5 0 015 5v3H7V7a5 5 0 015-5z"/>
+      <rect x="3" y="10" width="18" height="11" rx="2"/>
+      <line x1="12" y1="14" x2="12" y2="18"/>
+      <line x1="10" y1="16" x2="14" y2="16"/>
+    </svg>
+  </div>
+  <div class="brand-text">
+    <strong>Ghana Nurses Association</strong>
+    <span>Illinois Chapter — GNAI</span>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<div class="flag-bar no-print"><span class="g"></span><span class="y"></span><span class="r"></span></div>
+<section class="hero-banner no-print">
+  <div class="eyebrow">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    Official E-Ticket
+  </div>
+  <h1>3-Day <span>Inauguration</span> Celebration</h1>
+  <p class="sub">Join us for a landmark celebration honoring new leadership, community, and the Ghanaian nursing spirit across Illinois.</p>
+  <div class="hero-meta">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      October 26–28, 2026
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Marriott Hotel – Burr Ridge, IL
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      Limited Seats Available
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT'S INCLUDED ─── -->
+<section class="section no-print">
+  <div class="container">
+    <div class="sec-label">3 Days of Celebration</div>
+    <h2 class="sec-heading">What's Included</h2>
+    <p class="sec-sub">Each day brings a unique experience — from elegance to worship to outdoor joy.</p>
+    <div class="days-grid">
+      <div class="day-card">
+        <div class="day-icon">🍽️</div>
+        <div class="day-badge oct26">October 26 · Day 1</div>
+        <h4>Dinner Dance Gala</h4>
+        <p>An elegant evening of dining, dancing, and celebrating new chapter leadership in style.</p>
+      </div>
+      <div class="day-card">
+        <div class="day-icon">🌿</div>
+        <div class="day-badge oct27">October 27 · Day 2</div>
+        <h4>Outdoor Picnic</h4>
+        <p>Fun, fellowship, and family-friendly outdoor activities for members and their loved ones.</p>
+      </div>
+      <div class="day-card">
+        <div class="day-icon">🙏</div>
+        <div class="day-badge oct28">October 28 · Day 3</div>
+        <h4>Thanksgiving Service</h4>
+        <p>A heartfelt worship and gratitude service to close this landmark celebration together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section class="section no-print" style="background:var(--light);padding-top:3rem;padding-bottom:4rem;">
+  <div class="container">
+    <div class="sec-label">Ticket Pricing</div>
+    <h2 class="sec-heading">Get Your Ticket</h2>
+    <p class="sec-sub">Full 3-day access to all inauguration events. All attendees, one flat price.</p>
+
+    <!-- Pricing card (centered, single) -->
+    <div style="max-width:420px;margin:2rem auto 0;">
+      <div class="tier-card featured" style="border-color:var(--gold);">
+        <div class="tier-top">
+          <div class="tier-icon gold">🎉</div>
+          <h3>3-Day Inauguration Pass</h3>
+          <p class="tier-desc">Full access to all three days of the celebration</p>
+        </div>
+        <div class="tier-price">
+          <div class="amount" id="displayPrice"><sup>$</sup>150</div>
+          <div class="per" id="displayPer">per person · all 3 days</div>
+        </div>
+        <!-- August surcharge notice (hidden until August) -->
+        <div id="augustNotice" style="display:none;margin:0 1.75rem .75rem;background:#fef3c7;border:1px solid #f0b429;border-radius:10px;padding:.65rem 1rem;font-size:.8rem;color:#92610c;">
+          ⚠️ <strong>August Late Fee:</strong> A 10% surcharge ($15) applies for tickets purchased in August. Base price: $150.
+        </div>
+        <ul class="tier-perks">
+          <li><span class="check">✓</span> Dinner Dance Gala — Oct 26</li>
+          <li><span class="check">✓</span> Outdoor Picnic — Oct 27</li>
+          <li><span class="check">✓</span> Thanksgiving Service — Oct 28</li>
+          <li><span class="check">✓</span> Welcome reception drink</li>
+          <li><span class="check">✓</span> Digital e-ticket</li>
+        </ul>
+        <div class="tier-cta">
+          <button class="btn btn-gold" id="buyBtn" onclick="openModal()">
+            Get My Ticket →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Early bird note -->
+    <p style="text-align:center;margin-top:1.25rem;font-size:.82rem;color:var(--muted);">
+      💡 Purchase before August for the best price — a 10% late fee applies in August.
+    </p>
+  </div>
+</section>
+
+<!-- ─── VENUE ─── -->
+<section class="section no-print">
+  <div class="container">
+    <div class="sec-label">Venue</div>
+    <h2 class="sec-heading">Event Location</h2>
+    <div class="venue-card" style="margin-top:1.5rem;">
+      <div class="venue-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="venue-info">
+        <h4>Marriott Hotel – Burr Ridge</h4>
+        <p class="addr">1200 Burr Ridge Pkwy, Burr Ridge, IL 60527</p>
+        <p style="margin-top:.5rem;">A premier hotel venue offering elegant ballroom facilities, outdoor event space, and full catering — perfect for all three days of the celebration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODAL ─── -->
+<div class="modal-overlay no-print" id="ticketModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Complete Your Registration</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+    <div class="form-step">
+      <div class="ticket-summary" style="flex-direction:column;gap:.25rem;align-items:flex-start;">
+        <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+          <span class="ts-label">3-Day Inauguration Pass</span>
+          <span class="ts-price" id="modalTierPrice">$150</span>
+        </div>
+        <div id="modalSurchargeNote" style="display:none;font-size:.75rem;color:#92610c;">
+          Includes 10% August late fee ($15) · Base price: $150
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name *</label>
+          <input type="text" id="fname" placeholder="e.g. Abena" required/>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name *</label>
+          <input type="text" id="lname" placeholder="e.g. Mensah" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="your@email.com" required/>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="(312) 000-0000"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="qty">Number of Tickets</label>
+          <select id="qty">
+            <option value="1">1 ticket</option>
+            <option value="2">2 tickets</option>
+            <option value="3">3 tickets</option>
+            <option value="4">4 tickets</option>
+            <option value="5">5 tickets</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="member">Membership Status</label>
+          <select id="member">
+            <option value="member">Current Member</option>
+            <option value="non">Non-Member</option>
+            <option value="guest">Guest of Member</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dietary">Dietary Requirements (optional)</label>
+        <input type="text" id="dietary" placeholder="e.g. vegetarian, halal, allergies…"/>
+      </div>
+
+      <button class="btn btn-green" onclick="goToZelleStep()" style="margin-top:.5rem;">
+        Continue to Payment →
+      </button>
+    </div>
+
+    <!-- ── STEP 2: Zelle Payment ── -->
+    <div class="zelle-step" id="zelleStep">
+      <button onclick="backToForm()" style="background:none;border:none;color:var(--muted);font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.4rem;margin-bottom:1rem;padding:0;">← Back</button>
+
+      <div class="zelle-box">
+        <div class="zelle-logo">ZELLE</div>
+        <div class="zelle-amount" id="zelleAmount">$150</div>
+        <div class="zelle-amount-note">Send exact amount · 3-Day Inauguration Pass</div>
+
+        <button class="zelle-email-btn" onclick="copyZelle()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          gnaillinois@gmail.com
+        </button>
+        <div class="zelle-copied" id="zelleCopied">✓ Copied to clipboard!</div>
+
+        <div class="zelle-qr">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=gnaillinois%40gmail.com&color=006b3f&bgcolor=ffffff&qzone=1" alt="Zelle QR"/>
+        </div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.4);">Scan QR or copy email to pay via Zelle</div>
+      </div>
+
+      <ol class="zelle-steps">
+        <li><span class="sn">1</span>Open your bank app and go to <strong>Zelle</strong></li>
+        <li><span class="sn">2</span>Send <strong id="zelleAmountInline">$150</strong> to <strong>gnaillinois@gmail.com</strong></li>
+        <li><span class="sn">3</span>In the memo write: <strong id="zelleMemo">your name</strong> — Inauguration Ticket</li>
+        <li><span class="sn">4</span>Check the box below and get your e-ticket</li>
+      </ol>
+
+      <div class="confirm-check-row" onclick="document.getElementById('payConfirm').click()">
+        <input type="checkbox" id="payConfirm"/>
+        <label for="payConfirm">I have sent my Zelle payment to gnaillinois@gmail.com</label>
+      </div>
+
+      <button class="btn btn-gold" onclick="generateTicket()">
+        🎟️ Generate My E-Ticket →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PRINTABLE TICKET ─── -->
+<section class="ticket-wrap container" id="ticketSection">
+  <div style="text-align:center;margin-bottom:1.5rem;" class="no-print">
+    <div class="sec-label" style="justify-content:center;">Your E-Ticket is Ready</div>
+    <h2 class="sec-heading" style="text-align:center;">Print or Save Your Ticket</h2>
+    <p class="sec-sub" style="margin:0.5rem auto;text-align:center;">Present this ticket (printed or on your phone) at the event entrance.</p>
+  </div>
+
+  <div class="ticket" id="theTicket">
+    <!-- Top main section -->
+    <div class="ticket-main">
+      <div class="ticket-top">
+        <div class="ticket-org">
+          <div class="org-name">Ghana Nurses Association</div>
+          <div class="org-tag">GNAI · We care and serve with joy</div>
+        </div>
+        <div class="ticket-flag">
+          <span class="g"></span><span class="y"></span><span class="r"></span>
+        </div>
+      </div>
+
+      <div class="ticket-event">
+        <h2>3-Day Inauguration<br/>Celebration</h2>
+        <div class="event-sub">Illinois Chapter · Inaugural Leadership Celebration</div>
+      </div>
+
+      <div id="ticketTypeBadge" class="ticket-type-badge full">
+        🎉 Full 3-Day Pass
+      </div>
+
+      <div class="ticket-details">
+        <div class="td-item">
+          <div class="td-label">Date</div>
+          <div class="td-value">Oct 26–28, 2026</div>
+        </div>
+        <div class="td-item">
+          <div class="td-label">Venue</div>
+          <div class="td-value small">Marriott Hotel, Burr Ridge</div>
+        </div>
+        <div class="td-item">
+          <div class="td-label">Attendee</div>
+          <div class="td-value" id="ticketName">—</div>
+        </div>
+        <div class="td-item">
+          <div class="td-label">Ticket No.</div>
+          <div class="td-value" id="ticketNum" style="font-family:monospace;font-size:.8rem;">GNAI-———</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tear line -->
+    <div style="position:relative;overflow:visible;height:16px;background:transparent;margin:0 0;">
+      <div class="tear-line" style="margin:8px 0;">
+        <div class="tear-circle left"></div>
+        <div class="tear-circle right"></div>
+      </div>
+    </div>
+
+    <!-- Stub -->
+    <div class="ticket-stub">
+      <div class="stub-info">
+        <div class="attendee-name" id="stubName">Attendee Name</div>
+        <div class="ticket-num" id="stubNum">GNAI-———</div>
+        <div style="margin-top:.5rem;font-size:.72rem;color:rgba(255,255,255,.4);">Present at entrance · Non-transferable</div>
+      </div>
+      <div id="qrcode"></div>
+    </div>
+
+    <!-- Day strip -->
+    <div class="ticket-days-strip" id="dayStrip">
+      <div class="day active" id="day1">
+        <strong>🍽️ Oct 26</strong>Dinner Dance
+      </div>
+      <div class="day" id="day2">
+        <strong>🌿 Oct 27</strong>Picnic
+      </div>
+      <div class="day" id="day3">
+        <strong>🙏 Oct 28</strong>Thanksgiving
+      </div>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="print-btn no-print">
+    <button class="btn btn-green" style="max-width:200px;" onclick="window.print()">
+      🖨️ Print Ticket
+    </button>
+    <button class="btn btn-dark" style="max-width:220px;" onclick="saveTicketPDF()">
+      ⬇️ Save as PDF
+    </button>
+    <button class="btn" style="max-width:200px;background:var(--light);color:var(--dark);border:1px solid var(--border);" onclick="resetForm()">
+      ← Buy Another
+    </button>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="no-print">
+  <strong>Ghana Nurses Association – Illinois Chapter (GNAI)</strong><br/>
+  <span style="font-size:.8rem;margin-top:.35rem;display:block;">
+    For questions contact us · "We care and serve with joy"
+  </span>
+</footer>
+
+<script>
+/* ── Pricing logic ── */
+const ZELLE_EMAIL  = 'gnaillinois@gmail.com';
+const BASE_PRICE   = 150;
+const AUGUST_RATE  = 0.10;  // 10% surcharge in August (month index 7)
+const isAugust     = new Date().getMonth() === 7;
+const finalPrice   = isAugust ? Math.round(BASE_PRICE * (1 + AUGUST_RATE)) : BASE_PRICE;
+
+/* Apply dynamic price on page load */
+(function initPricing() {
+  document.getElementById('displayPrice').innerHTML = '<sup>$</sup>' + finalPrice;
+  if (isAugust) {
+    document.getElementById('augustNotice').style.display = 'block';
+    document.getElementById('displayPer').textContent = 'per person · incl. 10% August late fee';
+  }
+  document.getElementById('modalTierPrice').textContent = '$' + finalPrice;
+  if (isAugust) {
+    document.getElementById('modalSurchargeNote').style.display = 'block';
+  }
+})();
+
+function openModal() {
+  // Always start on form step
+  document.querySelector('.form-step').classList.remove('hide');
+  document.getElementById('zelleStep').classList.remove('show');
+  document.getElementById('payConfirm').checked = false;
+  document.getElementById('ticketModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('ticketModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function goToZelleStep() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!fname || !lname || !email) {
+    alert('Please fill in your first name, last name, and email.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+  const qty = parseInt(document.getElementById('qty').value) || 1;
+  const total = finalPrice * qty;
+  document.getElementById('zelleAmount').innerHTML = '<sup>$</sup>' + total;
+  document.getElementById('zelleAmountInline').textContent = '$' + total;
+  document.getElementById('zelleMemo').textContent = fname + ' ' + lname;
+  document.querySelector('.form-step').classList.add('hide');
+  document.getElementById('zelleStep').classList.add('show');
+}
+
+function backToForm() {
+  document.querySelector('.form-step').classList.remove('hide');
+  document.getElementById('zelleStep').classList.remove('show');
+}
+
+function copyZelle() {
+  navigator.clipboard.writeText(ZELLE_EMAIL).then(() => {
+    const el = document.getElementById('zelleCopied');
+    el.style.opacity = '1';
+    setTimeout(() => el.style.opacity = '0', 2500);
+  });
+}
+document.getElementById('ticketModal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+/* ── Generate ticket ── */
+function generateTicket() {
+  if (!document.getElementById('payConfirm').checked) {
+    alert('Please confirm you have sent your Zelle payment before generating your ticket.');
+    return;
+  }
+
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  const fullName = fname + ' ' + lname;
+  const ticketNum = 'GNAI-' + Math.random().toString(36).substr(2,5).toUpperCase() + '-2026';
+  const tierLabel  = isAugust ? '3-Day Pass (Aug. late fee applied)' : '3-Day Inauguration Pass';
+
+  /* Fill ticket fields */
+  document.getElementById('ticketName').textContent = fullName;
+  document.getElementById('ticketNum').textContent  = ticketNum;
+  document.getElementById('stubName').textContent   = fullName;
+  document.getElementById('stubNum').textContent    = ticketNum;
+
+  /* Badge + day strip — always full 3-day */
+  const badge  = document.getElementById('ticketTypeBadge');
+  const d1 = document.getElementById('day1');
+  const d2 = document.getElementById('day2');
+  const d3 = document.getElementById('day3');
+  [d1,d2,d3].forEach(d => d.classList.remove('active'));
+
+  badge.className = 'ticket-type-badge full';
+  badge.textContent = isAugust ? '🎉 3-Day Pass · $' + finalPrice + ' (Aug. fee)' : '🎉 3-Day Inauguration Pass · $150';
+  d1.classList.add('active'); d2.classList.add('active'); d3.classList.add('active');
+
+  /* QR code */
+  const qrEl = document.getElementById('qrcode');
+  qrEl.innerHTML = '';
+  new QRCode(qrEl, {
+    text: ticketNum + '|' + fullName + '|' + email + '|' + tierLabel,
+    width: 72, height: 72,
+    colorDark: '#021a0e', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  closeModal();
+  const section = document.getElementById('ticketSection');
+  section.classList.add('show');
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetForm() {
+  document.getElementById('ticketSection').classList.remove('show');
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('dietary').value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function saveTicketPDF() {
+  // Use browser's built-in print to PDF
+  const style = document.createElement('style');
+  style.id = '__pdfstyle';
+  style.textContent = `
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      #ticketSection { display: block !important; padding: 0.5in; }
+    }
+  `;
+  document.head.appendChild(style);
+  window.print();
+  setTimeout(() => {
+    const el = document.getElementById('__pdfstyle');
+    if (el) el.remove();
+  }, 1000);
+}
+</script>
+</body>
+</html>

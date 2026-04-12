@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- GNA – Illinois Chapter  |  Niche Thumbnail  -->
+  <defs>
+    <!-- Main BG: rich deep night-green → emerald -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#021a0e"/>
+      <stop offset="55%"  stop-color="#00502e"/>
+      <stop offset="100%" stop-color="#003d23"/>
+    </linearGradient>
+
+    <!-- Gold shimmer for text / accents -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#f0b429"/>
+      <stop offset="50%"  stop-color="#fdd068"/>
+      <stop offset="100%" stop-color="#c69320"/>
+    </linearGradient>
+
+    <!-- Stethoscope circle glow -->
+    <radialGradient id="circleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#00b378" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#00b378" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft drop shadow -->
+    <filter id="ds" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="16" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+
+    <!-- Glow filter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Soft text shadow -->
+    <filter id="ts">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- ── BG ── -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle texture blobs -->
+  <ellipse cx="160"  cy="120"  rx="280" ry="200" fill="#00875a" fill-opacity="0.07"/>
+  <ellipse cx="1060" cy="520"  rx="260" ry="190" fill="#c69320" fill-opacity="0.06"/>
+  <ellipse cx="950"  cy="80"   rx="200" ry="150" fill="#e63946" fill-opacity="0.04"/>
+
+  <!-- ════════════════════════════════════════
+       GHANA FLAG STRIPE BAND (left edge)
+       ════════════════════════════════════════ -->
+  <rect x="0"  y="0"   width="14" height="210" fill="#006B3F"/>
+  <rect x="0"  y="210" width="14" height="210" fill="#FCD20F"/>
+  <rect x="0"  y="420" width="14" height="210" fill="#CE1126"/>
+  <!-- Black star on gold -->
+  <text x="7" y="326" font-size="13" text-anchor="middle" fill="#1a1a1a" font-family="serif">&#9733;</text>
+
+  <!-- ════════════════════════════════════════
+       CHICAGO SKYLINE SILHOUETTE (background)
+       ════════════════════════════════════════ -->
+  <g fill="#ffffff" fill-opacity="0.035">
+    <!-- Willis Tower -->
+    <rect x="360" y="400" width="34" height="180"/>
+    <rect x="368" y="370" width="20" height="32"/>
+    <rect x="374" y="345" width="8"  height="28"/>
+    <!-- John Hancock -->
+    <rect x="440" y="430" width="28" height="150"/>
+    <rect x="453" y="408" width="4"  height="24"/>
+    <!-- Tribune tower -->
+    <rect x="490" y="460" width="22" height="120"/>
+    <!-- Aon Center -->
+    <rect x="530" y="420" width="26" height="160"/>
+    <!-- 875 N Michigan -->
+    <rect x="568" y="450" width="18" height="130"/>
+    <rect x="598" y="474" width="16" height="106"/>
+    <rect x="626" y="484" width="14" height="96"/>
+    <rect x="650" y="470" width="20" height="110"/>
+    <rect x="680" y="490" width="12" height="90"/>
+    <rect x="700" y="480" width="18" height="100"/>
+    <rect x="728" y="465" width="24" height="115"/>
+    <rect x="762" y="488" width="14" height="92"/>
+    <rect x="785" y="460" width="22" height="120"/>
+    <rect x="818" y="490" width="16" height="90"/>
+    <rect x="845" y="472" width="20" height="108"/>
+    <rect x="300" y="468" width="18" height="112"/>
+    <rect x="328" y="490" width="14" height="90"/>
+  </g>
+
+  <!-- Ground line -->
+  <rect x="14" y="578" width="1186" height="2" fill="#ffffff" fill-opacity="0.06"/>
+
+
+  <!-- ════════════════════════════════════════
+       LEFT: TEXT BLOCK
+       ════════════════════════════════════════ -->
+
+  <!-- Chapter label -->
+  <text x="68" y="98" font-family="Arial, Helvetica, sans-serif" font-size="13"
+        font-weight="700" fill="#f0b429" letter-spacing="3" filter="url(#ts)">GNAI &#8211; We care and serve with joy</text>
+
+  <!-- Main headline line 1 -->
+  <text x="68" y="178" font-family="Georgia, 'Times New Roman', serif"
+        font-size="66" font-weight="900" fill="#ffffff"
+        letter-spacing="-1" filter="url(#ts)">Empowering</text>
+
+  <!-- Main headline line 2 — gold -->
+  <text x="68" y="258" font-family="Georgia, 'Times New Roman', serif"
+        font-size="62" font-weight="900" fill="url(#gold)"
+        letter-spacing="-1" filter="url(#ts)">Ghanaian Nurses</text>
+
+  <!-- Main headline line 3 -->
+  <text x="68" y="318" font-family="Georgia, 'Times New Roman', serif"
+        font-size="40" font-weight="700" fill="#b8d9c8">Across Illinois</text>
+
+  <!-- Gold divider -->
+  <rect x="68" y="340" width="330" height="3" rx="2" fill="url(#gold)"/>
+
+  <!-- Tag lines -->
+  <text x="68" y="377" font-family="Arial, Helvetica, sans-serif"
+        font-size="16" fill="#8cbfa6" letter-spacing="0.4">Bridging cultures. Advancing healthcare.</text>
+  <text x="68" y="400" font-family="Arial, Helvetica, sans-serif"
+        font-size="16" fill="#8cbfa6" letter-spacing="0.4">Building a lifelong professional community.</text>
+
+  <!-- ── Stat pills ── -->
+  <!-- Pill 1 -->
+  <rect x="68"  y="432" width="148" height="62" rx="14"
+        fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1.2"/>
+  <text x="142" y="457" font-family="Georgia, serif" font-size="24"
+        font-weight="900" fill="#f0b429" text-anchor="middle">150+</text>
+  <text x="142" y="477" font-family="Arial, sans-serif" font-size="10"
+        fill="#8cbfa6" text-anchor="middle" letter-spacing="1.8">MEMBERS</text>
+
+  <!-- Pill 2 -->
+  <rect x="228" y="432" width="148" height="62" rx="14"
+        fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1.2"/>
+  <text x="302" y="457" font-family="Georgia, serif" font-size="24"
+        font-weight="900" fill="#f0b429" text-anchor="middle">12+</text>
+  <text x="302" y="477" font-family="Arial, sans-serif" font-size="10"
+        fill="#8cbfa6" text-anchor="middle" letter-spacing="1.8">EVENTS / YEAR</text>
+
+  <!-- Join CTA badge -->
+  <rect x="68" y="522" width="192" height="44" rx="22"
+        fill="#e63946" filter="url(#ds)"/>
+  <text x="164" y="549" font-family="Arial, Helvetica, sans-serif"
+        font-size="13" font-weight="700" fill="#ffffff"
+        text-anchor="middle" letter-spacing="1.6">BECOME A MEMBER</text>
+
+
+  <!-- ════════════════════════════════════════
+       RIGHT: CIRCULAR EMBLEM
+       ════════════════════════════════════════ -->
+
+  <!-- Ambient glow -->
+  <circle cx="920" cy="298" r="220" fill="url(#circleGlow)"/>
+
+  <!-- Ghana tri-color outer ring arcs -->
+  <path d="M920,78 A220,220 0 0,1 1104,374" fill="none"
+        stroke="#006B3F" stroke-width="13" stroke-linecap="round"/>
+  <path d="M1104,374 A220,220 0 0,1 920,518" fill="none"
+        stroke="#FCD20F" stroke-width="13" stroke-linecap="round"/>
+  <path d="M920,518 A220,220 0 0,1 736,374" fill="none"
+        stroke="#CE1126" stroke-width="13" stroke-linecap="round"/>
+  <path d="M736,374 A220,220 0 0,1 920,78" fill="none"
+        stroke="#006B3F" stroke-width="13" stroke-linecap="round"/>
+
+  <!-- Inner circle -->
+  <circle cx="920" cy="298" r="198" fill="#021a0e" fill-opacity="0.90"
+          stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+
+  <!-- ── Stethoscope ── -->
+  <!-- Chest piece -->
+  <circle cx="920" cy="354" r="44" fill="none" stroke="#00b378" stroke-width="8"/>
+  <circle cx="920" cy="354" r="20" fill="#00875a" opacity="0.55"/>
+  <circle cx="920" cy="354" r="9"  fill="#f0b429"/>
+
+  <!-- Tube from chest piece upward -->
+  <path d="M920,310 C920,272 966,250 966,212 C966,186 948,166 920,166 C892,166 874,186 874,212"
+        fill="none" stroke="#00b378" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Earpieces -->
+  <line x1="874" y1="212" x2="852" y2="190" stroke="#00b378" stroke-width="8" stroke-linecap="round"/>
+  <line x1="966" y1="212" x2="988" y2="190" stroke="#00b378" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="848" cy="186" r="10" fill="#f0b429"/>
+  <circle cx="992" cy="186" r="10" fill="#f0b429"/>
+
+  <!-- ── Red cross badge (top-right on ring) ── -->
+  <circle cx="1074" cy="156" r="32" fill="#e63946" filter="url(#glow)"/>
+  <rect x="1060" y="144"  width="28" height="24" rx="4" fill="#ffffff"/>
+  <rect x="1064" y="137"  width="20" height="38" rx="4" fill="#ffffff"/>
+
+  <!-- ── Ghana star (top of circle) ── -->
+  <text x="920" y="132" font-size="28" text-anchor="middle"
+        fill="#FCD20F" filter="url(#ts)">&#9733;</text>
+
+  <!-- Label inside circle -->
+  <text x="920" y="434" font-family="Georgia, serif"
+        font-size="17" font-weight="700" fill="#ffffff"
+        text-anchor="middle" letter-spacing="0.5">Ghana Nurses Association</text>
+  <text x="920" y="458" font-family="Arial, sans-serif"
+        font-size="12" fill="#f0b429"
+        text-anchor="middle" letter-spacing="2.5">ILLINOIS  &#183;  CHAPTER</text>
+
+
+  <!-- ════════════════════════════════════════
+       BOTTOM GHANA FLAG BAR
+       ════════════════════════════════════════ -->
+  <rect x="14"  y="612" width="393" height="10" fill="#006B3F"/>
+  <rect x="407" y="612" width="393" height="10" fill="#FCD20F"/>
+  <rect x="800" y="612" width="400" height="10" fill="#CE1126"/>
+  <!-- Star on gold section -->
+  <text x="603" y="622" font-size="9" text-anchor="middle" fill="#1a1a1a" font-family="serif">&#9733;</text>
+
+  <!-- Website -->
+  <text x="600" y="600" font-family="Arial, sans-serif"
+        font-size="12" fill="#ffffff" fill-opacity="0.25"
+        text-anchor="middle" letter-spacing="2.5">GNA-ILLINOIS.ORG</text>
+</svg>
